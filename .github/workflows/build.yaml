@@ -14,7 +14,7 @@ jobs:
     steps:
       - id: version
         name: Get semantic version
-        uses: spritely/actions.semantic-version/get@8bcfd098993f045901f99977ea11a3da8d40cdcd # v0.8.89
+        uses: spritely/actions.semantic-version/get@07feaca8fa5ee976a31459ab70cd1d0edc4e660b # v0.8.93
         with:
           writeSummary: true
 
@@ -38,7 +38,7 @@ jobs:
           reporter: java-junit
 
       - name: Build and publish container
-        uses: spritely/actions.publish-container@2193588d0de4104b179bebb8ae71557a9e1def28 # v0.2.156
+        uses: spritely/actions.publish-container@f9ff37a1eca40b70089bc78fc3a0dd467fe33adf # v0.2.159
         with:
           registryUsername: ${{ secrets.DOCKER_HUB_USERNAME }}
           registryPassword: ${{ secrets.DOCKER_HUB_TOKEN }}
@@ -51,6 +51,6 @@ jobs:
 
       - name: Apply semantic version
         if: ${{ steps.version.outputs.branchName == github.event.repository.default_branch }}
-        uses: spritely/actions.semantic-version/apply@8bcfd098993f045901f99977ea11a3da8d40cdcd # v0.8.89
+        uses: spritely/actions.semantic-version/apply@07feaca8fa5ee976a31459ab70cd1d0edc4e660b # v0.8.93
         with:
           version: ${{ steps.version.outputs.version }}
