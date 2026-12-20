@@ -2,7 +2,7 @@ name: containers-credential-proxy
 
 services:
   dev:
-    image: docker.io/spritelydev/base-devcontainer:0.9.130@sha256:2738f35251bcb7a71c6494d187fbde5c5e3f18713c681b36f668481d674ec7e6
+    image: docker.io/spritelydev/base-devcontainer:0.9.140@sha256:700d19c1f2d87bcaee9f1769b32362c007fa41c0ca454561701591b5aa1b9208
     # When running Podman, in order for bind mounts to be editable both inside and outside the
     # devcontainer, it must either run as `root` or the user id must be translated into the
     # container properly. Setting userns_mode to "keep-id" tells podman to not shift user ids and
